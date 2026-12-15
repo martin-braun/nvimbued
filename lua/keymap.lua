@@ -55,8 +55,11 @@ vim.keymap.set('n', "<leader>X", "<CMD>bd!<CR>", {
 })
 
 -- format buffer
-vim.keymap.set('n', "<leader>ff", "gg=G''zz", { desc = "Format buffer" })
--- INFO(martin-braun): changing this requires you to patch ./lua/utils/fmt.lua
+vim.keymap.set('n', "<leader>ff", function()
+    local view = vim.fn.winsaveview()
+    vim.cmd("keepjumps normal! gg=G")
+    vim.fn.winrestview(view)
+end, { desc = "Format buffer" })
 
 -- rename in buffer
 vim.keymap.set(
