@@ -100,10 +100,14 @@ Ensure you have:
 ### Clone configuration
 
 ```sh
+#
+
 git clone git@github.com:<yourusername>/nvimbued.git
 cd nvimbued
 git checkout -b custom
 ./install
+
+#
 ```
 
 **Now start NeoVim twice and hit `<Space>uu` to ensure everything is up to
@@ -212,6 +216,24 @@ settings.
 Keybindings for tabs, `netrw` as well as formatters are disabled in this mode.
 The plugin always needs to load to ensure it being installed prior browser
 usage, since it can't hook nvim into the browser before that.
+
+There is an extra compatibility implementation for Zen Browser, including its
+Flatpak installation. You need to disable `network.lna.websocket.enabled` in
+`about:config`.
+
+Also, when using the Flatpak version you shall override permissions to allow Zen
+to use `nvim`:
+
+```sh
+#
+
+flatpak override --user \
+    --persist=.mozilla \
+    --talk-name=org.freedesktop.Flatpak \
+    app.zen_browser.zen
+
+#
+```
 
 ## FAQ
 
