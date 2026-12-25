@@ -45,7 +45,7 @@
     "npm:@dprint/toml@0.11.3",
     "npm:@dprint/dockerfile@0.11.0",
     "npm:@dprint/biome@0.16.2",
-    "npm:@dprint/ruff@0.12.7",
+    "npm:@dprint/ruff@0.12.8",
     "npm:@dprint/jupyter@0.6.4",
     "npm:dprint-plugin-malva@0.16.2",
     "npm:dprint-plugin-markup@0.28.0",
